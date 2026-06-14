@@ -1,0 +1,20 @@
+{
+  "name": "Telegram 2026",
+  "short_name": "Telegram",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0088cc",
+  "theme_color": "#0088cc",
+  "icons": [
+    {
+      "src": "https://www.gstatic.com/images/branding/product/2x/googleg_64dp.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "https://www.gstatic.com/images/branding/product/2x/googleg_512dp.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
