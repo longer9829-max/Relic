@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "username": { "type": "string" },
+        "bio": { "type": "string" },
+        "status": { "type": "string", "enum": ["online", "offline", "away"] },
+        "lastSeen": { "format": "date-time", "type": "string" },
+        "isPremium": { "type": "boolean" },
+        "createdAt": { "format": "date-time", "type": "string" }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "A conversation between users or a group",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["private", "group", "channel"] },
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "title": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "lastMessage": { "$ref": "#/entities/Message" },
+        "updatedAt": { "format": "date-time", "type": "string" }
+      }
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A message within a chat",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "image", "video", "file", "voice", "video_note"] },
+        "fileUrl": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileSize": { "type": "number" },
+        "replyTo": { "type": "string" },
+        "reactions": { "type": "object" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "format": "date-time", "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Active conversations"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages in a chat"
+    }
+  }
+}

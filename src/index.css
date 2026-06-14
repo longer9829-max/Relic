@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-tg-blue: #0088cc;
+  --color-tg-blue-light: #24A1DE;
+  --color-tg-bg: #ffffff;
+  --color-tg-bg-secondary: #f4f4f5;
+  --color-tg-text: #1c1c1e;
+  --color-tg-text-secondary: #8e8e93;
+}
+
+@layer base {
+  html.dark {
+    --color-tg-bg: #1c1c1e;
+    --color-tg-bg-secondary: #2c2c2e;
+    --color-tg-text: #ffffff;
+    --color-tg-text-secondary: #8e8e93;
+  }
+
+  html.amoled-theme {
+    --color-tg-bg: #000000;
+    --color-tg-bg-secondary: #121212;
+  }
+
+  body {
+    @apply bg-[var(--color-tg-bg)] text-[var(--color-tg-text)] font-sans antialiased overflow-hidden;
+  }
+}
+
+.glass-morphism {
+  @apply backdrop-blur-xl border-b border-white/10;
+  background-color: color-mix(in srgb, var(--color-tg-bg) 70%, transparent);
+}
+
+.message-bubble-sent {
+  @apply bg-tg-blue text-white rounded-2xl rounded-tr-sm px-4 py-2 shadow-sm;
+}
+
+.message-bubble-received {
+  @apply bg-gray-100 dark:bg-zinc-800 rounded-2xl rounded-tl-sm px-4 py-2 shadow-sm;
+}
